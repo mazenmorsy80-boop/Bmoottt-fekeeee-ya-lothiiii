@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas 2026</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Cairo', sans-serif;
+  background:#7b0d0d;
+  color:#fff;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.active{display:flex; flex-direction:column; align-items:center; justify-content:center;}
+
+.card{
+  background:#fff7f3;
+  width:100%;
+  max-width:400px;
+  border-radius:30px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.lights span{
+  display:inline-block;
+  width:12px;height:12px;
+  border-radius:50%;
+  margin:5px;
+}
+.red{background:red}
+.green{background:green}
+.yellow{background:gold}
+
+h1,h2{margin:10px 0}
+.year{
+  background:#b22222;
+  color:white;
+  padding:8px 25px;
+  border-radius:20px;
+  display:inline-block;
+  margin-bottom:10px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:25px;
+  border:2px solid #e3bcbc;
+  margin:15px 0;
+  font-size:16px;
+  text-align:center;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background:#b22222;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.5s;
+}
+
+button:hover{
+  transform: scale(1.05);
+}
+
+.text{
+  line-height:2;
+  margin-top:15px;
+}
+
+.start{
+  margin-top:20px;
+}
+
+.memories{
+  background:#7b0d0d;
+  color:white;
+  padding:30px 0;
+  width:100%;
+  min-height:100vh;
+}
+.memories h2{
+  color:#ffb3b3;
+}
+.frame{
+  background:white;
+  width:85%;
+  margin:20px auto;
+  border-radius:20px;
+  padding:10px;
+}
+.frame img{
+  width:100%;
+  border-radius:15px;
+}
+.video{
+  background:black;
+  border-radius:20px;
+  padding:20px;
+  color:white;
+}
+#name, #message, #finalMessage{
+  text-align:center;
+  color:#7b0d0d;
+}
+
+/* fade-in */
+.fade-item{
+  opacity:0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-item.show{
+  opacity:1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <div class="lights">
+      <span class="green"></span>
+      <span class="red"></span>
+      <span class="yellow"></span>
+      <span class="green"></span>
+      <span class="red"></span>
+    </div>
+    <div class="year">2026</div>
+    <h2> بحبك اوي</h2>
+    🎄
+    <h1>Christmas</h1>
+    <p>enter password</p>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="check()">🔒 unlock</button>
+    <div style="margin-top:15px">☃️ 💖 🎅 🎁 🎄</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    💌
+    <h2 id="name" style="opacity:0; transition:opacity 1s;">لوثييي</h2>
+    <div class="text" id="message" style="opacity:0; transition:opacity 2s;">
+      احلى بني آدمه هدخل بيها السنه الجديده و ان شاء الله مش آخر سنه  
+      ينورعيني يارب تكون سنه سعيده و جميله علينا يروحي  
+      و بحمد ربنا اني داخل سنه جديده و معايا أغلى و اكتر بنوته بحبها  
+      ومش بحب غيرها  
+      انتي سبب كل حاجه حلوه يبسبوستي  
+      بحبك ❤️
+    </div>
+    <button class="start" id="startBtn" onclick="goMemories()">✨ start journey ✨</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="memories page" id="page3">
+  <div style="text-align:center">
+    <h2>Our Beautiful Memories</h2>
+    <p>الاغنيه الي بتحبيها</p>
+  </div>
+
+  <!-- الرسالة النهائية في page3 -->
+  <div id="finalMessage" class="fade-item" style="text-align:center; margin:20px 0; font-size:18px; line-height:2; color:white;">
+    احلى حد هدخل بيه السنه دي<br>
+    ربنا يخليكي ليا يحبيبتي<br><br>
+    ومهما الدنيا تبعدنا هنفضل ديما سوا<br>
+    انتي كل حاجه ليا<br>
+    ومقدرش اني استغنا عنك<br>
+    هتبقا احلي سنه بيكي 2026<br>
+    2 Merry Christmas 2026 🎄❤️
+  </div>
+
+  <!-- الموسيقى -->
+  <audio controls autoplay loop class="fade-item" style="width:100%; margin:20px 0;">
+    <source src="my-only-one.mp3" type="audio/mpeg">
+    متصفحك مش بيدعم تشغيل الصوت
+  </audio>
+
+  <!-- الصور والفيديوهات مع fade-in -->
+  <div class="frame fade-item">
+    <img src="https://via.placeholder.com/400x500">
+  </div>
+  <div class="frame video fade-item"    
+  https://vt.tiktok.com/ZS56Ut9GF/
+  </div>
+
+  <!-- زرار للصفحة الرابعة -->
+  <button id="nextBtn" class="fade-item" style="margin-top:20px;">Next 🎄</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="card">
+    <h2 style="color:#b22222;">✨ Happy New Year 2026 ✨</h2>
+    <div class="text" style="color:#7b0d0d; line-height:2; font-size:20px; text-align:center; margin-top:20px;">
+      احلى حد هدخل بيه السنه دي<br>
+      ربنا يخليكي ليا يحبيبتي<br><br>
+      ومهما الدنيا تبعدنا هنفضل ديما سوا<br>
+      انتي كل حاجه ليا<br>
+      ومقدرش اني استغنا عنك<br>
+      هتبقا احلي سنه بيكي 2026<br>
+      2 Merry Christmas 2026 🎄❤️
+    </div>
+    <div style="margin-top:20px;">🎉💖🎄</div>
+  </div>
+</div>
+
+<script>
+function check(){
+  let p = document.getElementById("pass").value;
+  if(p === "7122007"){
+    page1.classList.remove("active");
+    page2.classList.add("active");
+    setTimeout(() => { document.getElementById("name").style.opacity = 1; }, 500);
+    setTimeout(() => { document.getElementById("message").style.opacity = 1; }, 1000);
+    let btn = document.getElementById("startBtn");
+    setTimeout(() => { btn.innerHTML = "🎄"; }, 2000);
+  }else{
+    alert("الباس غلط");
+  }
+}
+
+function goMemories(){
+  page2.classList.remove("active");
+  page3.classList.add("active");
+
+  const items = document.querySelectorAll('#page3 .fade-item');
+  items.forEach((el, index) => {
+    setTimeout(() => { el.classList.add('show'); }, index * 600);
+  });
+}
+
+// زرار للانتقال للصفحة الرابعة
+document.getElementById("nextBtn").onclick = function(){
+  page3.classList.remove("active");
+  page4.classList.add("active");
+}
+</script>
+
+</body>
+</html>
